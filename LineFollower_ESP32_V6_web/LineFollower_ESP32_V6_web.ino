@@ -66,7 +66,11 @@ const uint32_t START_DELAY_MS = 3000;              // chờ bao lâu sau khi b�
 // Web cấu hình
 const char    *AP_SSID       = "LineBot-Setup";
 const char    *AP_PASS       = "12345678";         // tối thiểu 8 ký tự
+<<<<<<< HEAD
 const uint8_t  BOOT_PIN      = 0;
+=======
+//const uint8_t  BOOT_PIN      = 0;
+>>>>>>> 334dcb04a6b76054a58032b8e13e831028ef5ca0
 const uint32_t LONG_PRESS_MS = 1500;
 const uint32_t BTN_START_DELAY_MS = 1500;          // bấm BOOT -> chờ rút tay rồi chạy
 const uint32_t WEB_START_DELAY_MS = 3000;          // "Lưu & chạy" trên web
@@ -105,9 +109,15 @@ const float DERIV_ALPHA = 0.4f;
 // Góc gắt / mất line / settle
 const uint8_t  CORNER_CONFIRM = 2;                 // số vòng liên tiếp để xác nhận góc (chống nhiễu)
 const int      TURN_FWD_SPEED = 110;               // tốc độ đi thẳng trong giai đoạn ADVANCE
+<<<<<<< HEAD
 const uint32_t TURN_MAX_MS    = 1000;               // xoay cua quá lâu thì chuyển sang SEARCH
 const int      CENTER_BAND    = 700;               // |err| < giá trị này coi như line đã về giữa
 const uint32_t LOST_GRACE_MS  = 30;                // mất line dưới thời gian này thì chưa phản ứng
+=======
+const uint32_t TURN_MAX_MS    = 900;               // xoay cua quá lâu thì chuyển sang SEARCH
+const int      CENTER_BAND    = 700;               // |err| < giá trị này coi như line đã về giữa
+const uint32_t LOST_GRACE_MS  = 40;                // mất line dưới thời gian này thì chưa phản ứng
+>>>>>>> 334dcb04a6b76054a58032b8e13e831028ef5ca0
 const uint32_t SETTLE_MS      = 300;               // thời gian tăng tốc dần sau khi cua/tìm lại line
 const uint32_t CORNER_HOLD_MS = 250;               // sau khi đi thẳng qua ngã rẽ, bỏ qua phát hiện góc
 
@@ -115,11 +125,19 @@ const uint32_t CORNER_HOLD_MS = 250;               // sau khi đi thẳng qua ng
 float Kp = 0.050f, Ki = 0.0f, Kd = 1.0f;
 int   baseSpeed = 175;
 int   maxSpeed  = 230;
+<<<<<<< HEAD
 int   minSpeed  = -150;                             // cho phép đảo chiều nhẹ khi vào cua gắt
 int  lostSpin  = 200;                             // tốc độ xoay khi mất line
 bool  cornerMode = true;
 int   turnSpeed  = 255;                            // tốc độ xoay tại chỗ khi cua 90 độ
 int   turnAdvMs  = 25;                             // ms đi thẳng trước khi quyết định cua
+=======
+int   minSpeed  = -100;                             // cho phép đảo chiều nhẹ khi vào cua gắt
+int   lostSpin  = 140;                             // tốc độ xoay khi mất line
+bool  cornerMode = true;
+int   turnSpeed  = 230;                            // tốc độ xoay tại chỗ khi cua 90 độ
+int   turnAdvMs  = 40;                             // ms đi thẳng trước khi quyết định cua
+>>>>>>> 334dcb04a6b76054a58032b8e13e831028ef5ca0
 int   fullTurnMs  = 1600;                          // ms để xe xoay đủ 360 độ tại chỗ (chỉnh bằng lệnh 'spin')
 int   fullTurnCnt = 0;                             // xung encoder cho 360 độ (0 = dùng fullTurnMs)
 int   motorTrim = 0;                               // bù lệch khi đi thẳng/bám line (+: trái mạnh hơn)
