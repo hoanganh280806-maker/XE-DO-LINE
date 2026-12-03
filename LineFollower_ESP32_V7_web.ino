@@ -105,10 +105,10 @@ const float DERIV_ALPHA = 0.4f;
 // Góc gắt / mất line / settle
 const uint8_t  CORNER_CONFIRM = 2;                 // số vòng liên tiếp để xác nhận góc (chống nhiễu)
 const int      TURN_FWD_SPEED = 110;               // tốc độ đi thẳng trong giai đoạn ADVANCE
-const uint32_t TURN_MAX_MS    = 900;               // xoay cua quá lâu thì chuyển sang SEARCH
+const uint32_t TURN_MAX_MS    = 1200;               // xoay cua quá lâu thì chuyển sang SEARCH
 const int      CENTER_BAND    = 700;               // |err| < giá trị này coi như line đã về giữa
 const uint32_t LOST_GRACE_MS  = 40;                // mất line dưới thời gian này thì chưa phản ứng
-const uint32_t SETTLE_MS      = 300;               // thời gian tăng tốc dần sau khi cua/tìm lại line
+const uint32_t SETTLE_MS      = 270;               // thời gian tăng tốc dần sau khi cua/tìm lại line
 const uint32_t CORNER_HOLD_MS = 250;               // sau khi đi thẳng qua ngã rẽ, bỏ qua phát hiện góc
 
 // ======================= THAM SỐ CÓ THỂ CHỈNH ========================
@@ -116,10 +116,10 @@ float Kp = 0.050f, Ki = 0.0f, Kd = 1.0f;
 int   baseSpeed = 175;
 int   maxSpeed  = 230;
 int   minSpeed  = -100;                             // cho phép đảo chiều nhẹ khi vào cua gắt
-int   lostSpin  = 140;                             // tốc độ xoay khi mất line
+int   lostSpin  = 175;                             // tốc độ xoay khi mất line
 bool  cornerMode = true;
-int   turnSpeed  = 230;                            // tốc độ xoay tại chỗ khi cua 90 độ
-int   turnAdvMs  = 40;                             // ms đi thẳng trước khi quyết định cua
+int   turnSpeed  = 250;                            // tốc độ xoay tại chỗ khi cua 90 độ
+int   turnAdvMs  = 25;                             // ms đi thẳng trước khi quyết định cua
 int   fullTurnMs  = 1600;                          // ms để xe xoay đủ 360 độ tại chỗ (chỉnh bằng lệnh 'spin')
 int   fullTurnCnt = 0;                             // xung encoder cho 360 độ (0 = dùng fullTurnMs)
 int   motorTrim = 0;                               // bù lệch khi đi thẳng/bám line (+: trái mạnh hơn)
